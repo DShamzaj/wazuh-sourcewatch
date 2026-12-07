@@ -52,7 +52,14 @@ SourceWatch is a Wazuh dashboard plugin that learns the normal rhythm of every l
 Every cycle (15 minutes by default), SourceWatch reads recent events from the indexer, updates each source's baseline, decides its state, and stores the result in its own indices. When a state changes, it attaches the affected detection coverage and sends an event to the Wazuh manager, where the bundled rules turn it into an alert.
 
 ---
+## Documentation
 
+- [Detection logic](docs/detection-logic.md): how sources are discovered, baselined and judged
+- [SOC workflow](docs/soc-workflow.md): daily use, alert priorities and triage steps
+- [Deployment and limitations](docs/deployment-and-limitations.md): sizing, clusters, retention and known limits
+- [Minimal working example](docs/quickstart-example.md): see a source go silent end to end in about 15 minutes
+
+  
 ## Compatibility
 
 | Component | Version |
