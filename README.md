@@ -205,7 +205,7 @@ Required sources that have never been seen on an agent appear as **Missing**. Wh
 
 All alerts belong to the `sourcewatch` rule group. Search for `rule.groups:sourcewatch` in the Wazuh dashboard. The alert data includes the agent, location, channel, contract, gap, and the number and MITRE IDs of affected detection rules (`data.sourcewatch.*`).
 
-![Alert](docs/images/alert.png)
+
 
 ---
 
