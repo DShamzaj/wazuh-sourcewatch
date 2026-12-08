@@ -1,0 +1,67 @@
+name: Build and publish release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v0.1.0)"
+        required: true
+        default: "v0.1.0"
+
+permissions:
+  contents: write
+
+env:
+  WAZUH_DASHBOARD_TAG: v4.14.9
+  OSD_VERSION: 2.19.6
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout SourceWatch
+        uses: actions/checkout@v4
+        with:
+          path: sourcewatch-repo
+
+      - name: Checkout wazuh-dashboard
+        uses: actions/checkout@v4
+        with:
+          repository: wazuh/wazuh-dashboard
+          ref: ${{ env.WAZUH_DASHBOARD_TAG }}
+          path: wazuh-dashboard
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: wazuh-dashboard/.nvmrc
+
+      - name: Install yarn 1
+        run: npm install -g yarn@1.22.19
+
+      - name: Copy plugin into dashboard source
+        run: cp -r sourcewatch-repo/sourcewatch wazuh-dashboard/plugins/sourcewatch
+
+      - name: Bootstrap
+        working-directory: wazuh-dashboard
+        run: yarn osd bootstrap
+
+      - name: Build plugin
+        working-directory: wazuh-dashboard/plugins/sourcewatch
+        run: yarn build --opensearch-dashboards-version ${{ env.OSD_VERSION }}
+
+      - name: List build output
+        run: ls -la wazuh-dashboard/plugins/sourcewatch/build/
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: SourceWatch ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            SourceWatch plugin build for Wazuh dashboard 4.14.9 (OpenSearch Dashboards 2.19.6).
+            Install: see README, Step 1.
+          files: wazuh-dashboard/plugins/sourcewatch/build/*.zip
