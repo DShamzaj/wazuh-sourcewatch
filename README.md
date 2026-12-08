@@ -7,7 +7,8 @@ Wazuh tells you whether an agent is connected. It does not tell you whether each
 SourceWatch is a Wazuh dashboard plugin that learns the normal rhythm of every log source, flags the ones that go quiet, shows which detection rules and MITRE techniques you lose when they do, and raises native Wazuh alerts so your SOC sees it like any other alert.
 
 > **Disclaimer:** SourceWatch is an independent community project. It is not affiliated with, endorsed by, or supported by Wazuh, Inc. "Wazuh" is a trademark of Wazuh, Inc.
-> > **Note on Windows:** Windows event channels (Security, Sysmon, PowerShell) are supported by design but not yet validated in a lab. This release has been tested on Linux agents only. The Windows examples show the intended use; test reports are welcome.
+
+> **Note on Windows:** Windows event channels (Security, Sysmon, PowerShell) are supported by design but not yet validated in a lab. This release has been tested on Linux agents only. The Windows examples show the intended use; test reports are welcome.
 
 ![SourceWatch overview](docs/images/overview.png)
 
